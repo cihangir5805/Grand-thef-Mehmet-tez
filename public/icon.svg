@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe8a8"/><stop offset=".48" stop-color="#d8a64d"/><stop offset="1" stop-color="#80501d"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#26394c"/><stop offset="1" stop-color="#090f16"/></linearGradient></defs>
+<rect width="512" height="512" rx="104" fill="#070b10"/><rect x="18" y="18" width="476" height="476" rx="86" fill="url(#sky)" stroke="url(#gold)" stroke-width="12"/>
+<path d="M38 365 L38 290 94 290 94 245 140 245 140 285 184 285 184 218 230 218 230 280 275 280 275 235 322 235 322 275 370 275 370 218 418 218 418 286 474 286 474 365Z" fill="#101b26" stroke="#c99545" stroke-width="4"/>
+<path d="M185 155a72 72 0 1 0 100 90 83 83 0 1 1-100-90Z" fill="url(#gold)"/><path d="m300 130 12 27 29 3-22 19 7 29-26-15-26 15 7-29-22-19 29-3Z" fill="#ffe7a2"/>
+<text x="256" y="318" text-anchor="middle" font-family="Arial,sans-serif" font-size="172" font-weight="900" fill="url(#gold)" stroke="#24170a" stroke-width="9" paint-order="stroke">MT</text>
+<path d="M65 382H447" stroke="#d4a75b" stroke-width="5"/><text x="256" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="900" letter-spacing="2" fill="#fff0ce">GRAND THEF</text><text x="256" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="2" fill="#e5ad52">MEHMET TEZ</text></svg>
