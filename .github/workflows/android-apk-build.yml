@@ -20,7 +20,7 @@ jobs:
           java-version: '21'
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;36.0.0'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build web game
@@ -37,6 +37,11 @@ jobs:
           s = p.read_text()
           s = s.replace('android:exported="true"', 'android:exported="true" android:screenOrientation="sensorLandscape"')
           p.write_text(s)
+          # Pin AndroidX Core to a release compatible with compileSdk 36.
+          gradle = Path('android/build.gradle')
+          g = gradle.read_text()
+          g += """\n\nallprojects {\n    configurations.configureEach {\n        resolutionStrategy.force 'androidx.core:core:1.17.0'\n        resolutionStrategy.force 'androidx.core:core-ktx:1.17.0'\n    }\n}\n"""
+          gradle.write_text(g)
           PY
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
