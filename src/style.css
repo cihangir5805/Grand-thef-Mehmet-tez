@@ -7,3 +7,43 @@
 .mobile-controls{display:none}.joystick{width:112px;height:112px;border:1px solid #ffffff55;background:#14232988;border-radius:50%;position:relative;touch-action:none}.stick{position:absolute;width:45px;height:45px;left:33px;top:33px;border-radius:50%;background:#d2ae77dd;border:2px solid #f4d9a9}.action-btn,.jump-btn{background:#d2ae77dd;color:#152127;border:1px solid #f2d8a7;font-size:10px;font-weight:900;border-radius:50%;width:68px;height:68px}.jump-btn{width:52px;height:52px;font-size:24px}
 @media(max-width:700px){.topbar{height:58px;padding:0 12px}.brand-mark{width:30px;height:30px;font-size:20px}.brand b{font-size:14px}.brand small{font-size:7px}.top-stats{gap:5px;font-size:9px}.top-stats span{padding:7px}.top-stats .weather{display:none}.icon-btn{width:32px;height:32px}.hud-left{top:72px;left:10px;width:158px;gap:7px}.location-pill{font-size:8px;padding:8px}.task-card{padding:10px}.task-card small{font-size:7px}.task-card b{font-size:11px;margin:6px 0 4px}.task-card span{font-size:8px}.task-card button{font-size:8px;padding:8px;margin-top:9px}.hud-right{right:10px;top:72px;width:145px}.player-card{padding:7px;gap:7px}.avatar{width:29px;height:29px;font-size:19px}.player-card b{font-size:10px}.player-card small{font-size:8px}.quick-actions button{padding:8px 2px;font-size:15px}.quick-actions small{font-size:7px}.bottom-hint{display:none}.mobile-controls{display:flex;position:absolute;bottom:20px;left:16px;right:16px;align-items:end;justify-content:space-between}.joystick{width:104px;height:104px}.stick{left:29px;top:29px}.action-btn{width:70px;height:70px}.jump-btn{margin:0 8px 8px 0}.modal{padding:22px 16px}.character-grid{grid-template-columns:repeat(2,1fr);max-height:40vh;overflow:auto}.character-option{min-height:72px;padding:8px}.character-option .char-icon{font-size:20px}.character-option b{font-size:10px}.character-option small{font-size:8px}.modal-footer{align-items:stretch;flex-direction:column;font-size:9px}.primary-btn{width:100%}.character-modal h1{font-size:39px}.character-modal>p{font-size:10px}}
 @media (pointer:coarse){.mobile-controls{display:flex;position:absolute;bottom:20px;left:16px;right:16px;align-items:end;justify-content:space-between}.bottom-hint{display:none}.joystick{width:104px;height:104px}.stick{left:29px;top:29px}}
+
+/* Landscape-first mobile HUD */
+.rotate-overlay{display:none;position:absolute;z-index:30;inset:0;background:#0b151b;align-items:center;justify-content:center;text-align:center;padding:24px}
+.rotate-card{display:grid;justify-items:center;gap:12px;color:#f3f4ed}
+.rotate-card b{font:800 22px 'Barlow Condensed';letter-spacing:1.5px;color:#e5c38e}
+.rotate-card small{font-size:12px;color:#b7c4bd}
+.rotate-icon{font-size:48px;color:#d2ae77}
+.camera-hint{position:absolute;right:105px;bottom:5px;font-size:8px;letter-spacing:1px;color:#ffffffa8;text-shadow:0 2px 5px #000;pointer-events:none}
+@media (orientation:portrait) and (max-width:900px){.rotate-overlay{display:flex}.mobile-controls{display:none!important}}
+@media (orientation:landscape) and (max-height:520px){
+ .topbar{height:48px;padding:0 14px}.hud-left{top:58px;left:12px;width:185px}.hud-right{top:58px;right:12px;width:155px}
+ .task-card{padding:10px}.task-card b{font-size:11px}.task-card span{font-size:8px}
+ .mobile-controls{bottom:12px;left:18px;right:18px}.joystick{width:90px;height:90px}.stick{left:22px;top:22px}
+ .action-btn{width:62px;height:62px}.jump-btn{width:48px;height:48px}
+ .camera-hint{right:95px;bottom:0}.modal{max-height:88vh;padding:18px}
+ .character-grid{grid-template-columns:repeat(5,1fr)}.character-option{min-height:62px}
+}
+
+
+/* Premium open-world HUD polish */
+.topbar{height:68px;background:linear-gradient(180deg,rgba(5,12,16,.94),rgba(5,12,16,.35) 75%,transparent);border-bottom:1px solid #d2ae7722}
+.brand-mark{border-radius:9px;background:linear-gradient(145deg,#d8b77e,#987044);color:#172329;box-shadow:0 4px 18px #d2ae7733}
+.brand b{letter-spacing:2px;text-shadow:0 2px 12px #0008}
+.top-stats span{border-radius:7px;backdrop-filter:blur(10px);box-shadow:0 5px 18px #0003}
+.icon-btn,.quick-actions button{border-radius:8px;backdrop-filter:blur(12px);transition:background .18s,border-color .18s,transform .18s}
+.icon-btn:hover,.quick-actions button:hover{background:#d2ae7722;border-color:#d2ae77;transform:translateY(-1px)}
+.task-card,.player-card{border-radius:10px;backdrop-filter:blur(14px);box-shadow:0 14px 36px #0005,inset 0 1px #ffffff12}
+.task-card button,.primary-btn{border-radius:6px;box-shadow:0 5px 15px #0003;transition:filter .18s,transform .18s}
+.task-card button:hover,.primary-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.location-pill{border-radius:30px;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0004}
+.player-card{border-radius:10px}.avatar{border-radius:8px;box-shadow:inset 0 0 0 1px #fff5}
+.character-option{border-radius:8px;box-shadow:0 4px 12px #0002}.character-option.selected{box-shadow:0 0 0 1px #d9b77d,0 8px 24px #d9b77d22}
+.modal{border-radius:14px;border-color:#d2ae7744;background:linear-gradient(145deg,#1b3036f5,#101a20f7);box-shadow:0 35px 110px #000b,inset 0 1px #ffffff12}
+.panel-row{border-radius:7px;border:1px solid #ffffff0c}.room-join{border-radius:6px}
+.minimap-frame{position:relative;margin-top:10px;width:116px;height:116px;padding:8px;border-radius:12px;background:linear-gradient(145deg,#14272ddd,#091318dd);border:1px solid #d2ae7766;box-shadow:0 12px 28px #0006;backdrop-filter:blur(12px)}
+.minimap-frame canvas{width:100px;height:100px;display:block;border-radius:50%;border:1px solid #e3c58a88;background:#263b37}
+.minimap-label{font-size:7px;letter-spacing:1.5px;color:#e5c38e;margin:0 0 5px 2px;font-weight:800}
+.minimap-north{position:absolute;right:13px;top:19px;color:#f5e7c8;font-size:8px;font-weight:900;text-shadow:0 1px 4px #000}
+.toast{border-radius:8px;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0007}
+@media (orientation:landscape) and (max-height:520px){.topbar{height:46px}.minimap-frame{width:94px;height:94px;padding:6px;margin-top:7px}.minimap-frame canvas{width:80px;height:80px}.minimap-label{font-size:6px}.minimap-north{top:15px;right:10px}}
