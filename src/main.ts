@@ -51,6 +51,7 @@ function sign(text:string,x:number,z:number,color='#f4dfb4'){const c=document.cr
 
 el('close-panel').onclick=()=>el('panel-modal').classList.remove('visible');
 el('task-btn').onclick=()=>{if(!selected)return;if(completed){toast('Bugünkü meslek görevini tamamladın.');return}if(!taskStarted){taskStarted=true;taskStep=0;hud();toast('Görev başladı! Haritadaki meslek noktasına git.')}else toast('Görev aktif. İş yerine gidip ETKİLE tuşuna bas!')};
+el('story-hud-btn').onclick=showStory;
 el('jobs-btn').onclick=()=>panel('Meslekler','<p>Her karakterin kendine ait işi ve görevleri var. Bu ilk sürümde seçtiğin karakterin mesleği aktif.</p><div class="panel-list">'+characters.map(c=>'<div class="panel-row"><div><b>'+c.icon+' '+c.name+'</b><small>'+c.job+'</small></div><span>'+(selected?.name===c.name?'AKTİF':'KARAKTER')+'</span></div>').join('')+'</div>');
 el('map-btn').onclick=()=>panel('Yozgat kasaba haritası','<p>Kasabanın önemli noktaları ve işletmeleri:</p><div class="panel-list">'+places.map(p=>'<div class="panel-row"><b>'+p.icon+' '+p.name+'</b><small>'+p.type+'</small></div>').join('')+'</div>');
 
