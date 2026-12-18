@@ -15,3 +15,6 @@ Mobil öncelikli, üçüncü şahıs kamera açısına sahip düşük poligonlu 
 - Basit gündüz/gece döngüsü
 ## Sonraki aşamalar
 Güvenilir sunucu tarafı hareket doğrulaması/anti-hile, görev ve ekonomi RPC'leri, araç kullanımı, sesli sohbet ve Android APK. Supabase Dashboard > Authentication > Sign In / Providers bölümünde Anonymous Sign-Ins etkin olmalıdır.
+
+## Android APK
+The GitHub Actions workflow builds a landscape Android debug APK. Open Actions → Build Android APK and download the `sehir-hayati-rp-debug-apk` artifact after a successful run.
