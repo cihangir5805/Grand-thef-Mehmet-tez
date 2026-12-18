@@ -37,10 +37,10 @@ jobs:
           s = p.read_text()
           s = s.replace('android:exported="true"', 'android:exported="true" android:screenOrientation="sensorLandscape"')
           p.write_text(s)
-          # Pin AndroidX Core to a release compatible with compileSdk 36.
+          # Pin AndroidX Core to a release required by Capacitor 9.2 (PictureInPictureProvider).
           gradle = Path('android/build.gradle')
           g = gradle.read_text()
-          g += """\n\nallprojects {\n    configurations.configureEach {\n        resolutionStrategy.force 'androidx.core:core:1.17.0'\n        resolutionStrategy.force 'androidx.core:core-ktx:1.17.0'\n    }\n}\n"""
+          g += """\n\nallprojects {\n    configurations.configureEach {\n        resolutionStrategy.force 'androidx.core:core:1.18.0'\n        resolutionStrategy.force 'androidx.core:core-ktx:1.18.0'\n    }\n}\n"""
           gradle.write_text(g)
           PY
       - name: Build debug APK
