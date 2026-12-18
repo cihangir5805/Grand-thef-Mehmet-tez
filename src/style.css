@@ -55,3 +55,6 @@
 .election-candidate>span{font-size:23px}.election-candidate>b{font-size:12px}.election-candidate>small{color:#d9b77d;font-size:9px}.election-candidate>em{font-size:9px;color:#b9c5be;font-style:normal;line-height:1.5;min-height:30px}.election-candidate button{margin-top:auto}
 .election-result{padding:12px;margin-top:12px;border:1px solid #d2ae77;background:#d2ae7718;border-radius:8px}.election-result>b{font-size:10px;letter-spacing:1.5px;color:#e5c38e}.election-result p{margin:6px 0 0;color:#f3f4ed}.election-note{font-size:9px!important;color:#879992!important}
 @media(max-width:600px){.election-candidates{grid-template-columns:1fr}.election-candidate{display:grid;grid-template-columns:32px 1fr;align-items:center}.election-candidate>span{grid-row:span 3}.election-candidate>em,.election-candidate button{grid-column:2}.election-candidate>em{min-height:0}}
+/* Clear online room entry */
+#room-btn{border-color:#d2ae77aa;background:linear-gradient(145deg,#28434aee,#142329ee)}
+#room-btn small{color:#f1d5a3;font-weight:900}
