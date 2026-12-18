@@ -58,3 +58,7 @@
 /* Clear online room entry */
 #room-btn{border-color:#d2ae77aa;background:linear-gradient(145deg,#28434aee,#142329ee)}
 #room-btn small{color:#f1d5a3;font-weight:900}
+
+.start-actions{display:flex;align-items:center;gap:10px}.start-actions .primary-btn{min-width:185px}.start-actions .room-join{min-height:44px;padding:0 16px;border:1px solid #e6c88f;background:#1e3338;color:#f4dfb4}
+.brand b{font-size:clamp(12px,1.4vw,17px);letter-spacing:1.1px}.brand small{letter-spacing:1.7px}
+@media(max-width:700px){.start-actions{width:100%;flex-direction:column}.start-actions button{width:100%}.brand b{font-size:12px;letter-spacing:.4px}}
