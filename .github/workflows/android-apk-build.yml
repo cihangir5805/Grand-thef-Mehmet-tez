@@ -29,34 +29,32 @@ jobs:
         run: npx cap add android
       - name: Sync game into Android
         run: npx cap sync android
-      - name: Lock game to landscape
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('android/app/src/main/AndroidManifest.xml')
-          s = p.read_text()
-          s = s.replace('android:exported="true"', 'android:exported="true" android:screenOrientation="sensorLandscape"')
-          p.write_text(s)
-          # Prefer Google's Maven Central mirror to avoid Maven Central HTTP 429 rate limits.
-          for gradle_file in [Path('android/build.gradle'), Path('android/settings.gradle')]:
-              if gradle_file.exists():
-                  content = gradle_file.read_text()
-                  content = content.replace('mavenCentral()', "maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()")
-                  gradle_file.write_text(content)
-          # Pin AndroidX Core to a release required by Capacitor 9.2 (PictureInPictureProvider).
-          gradle = Path('android/build.gradle')
-          g = gradle.read_text()
-          g += """\n\nallprojects {\n    configurations.configureEach {\n        resolutionStrategy.force 'androidx.core:core:1.18.0'\n        resolutionStrategy.force 'androidx.core:core-ktx:1.18.0'\n    }\n}\n"""
-          gradle.write_text(g)
-          PY
-      - name: Apply Grand Thef Mehmet Tez launcher icon
+      - name: Configure Android app identity, icon and landscape
         run: |
           python3 -m venv /tmp/iconenv
           /tmp/iconenv/bin/pip install --disable-pip-version-check cairosvg pillow
           /tmp/iconenv/bin/python - <<'PY'
           from pathlib import Path
+          import xml.etree.ElementTree as ET
           import cairosvg
           from PIL import Image
+
+          android = '{http://schemas.android.com/apk/res/android}'
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          app = root.find('application')
+          if app is None:
+              raise SystemExit('Android manifest has no application element')
+          app.set(android + 'label', 'Grand Thef Mehmet Tez')
+          app.set(android + 'icon', '@mipmap/ic_launcher')
+          app.set(android + 'roundIcon', '@mipmap/ic_launcher_round')
+          for activity in app.findall('activity'):
+              if activity.get(android + 'exported') == 'true':
+                  activity.set(android + 'screenOrientation', 'sensorLandscape')
+          ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
+          tree.write(manifest, encoding='utf-8', xml_declaration=True)
+
           out = Path('android/app/src/main/res')
           png = Path('/tmp/grand-thef-icon.png')
           cairosvg.svg2png(url='public/icon.svg', write_to=str(png), output_width=512, output_height=512)
@@ -67,22 +65,14 @@ jobs:
               icon = source.resize((size,size), Image.Resampling.LANCZOS)
               icon.save(folder / 'ic_launcher.png')
               icon.save(folder / 'ic_launcher_round.png')
-              foreground = source.resize((size,size), Image.Resampling.LANCZOS)
-              foreground.save(folder / 'ic_launcher_foreground.png')
+              icon.save(folder / 'ic_launcher_foreground.png')
           adaptive = out / 'mipmap-anydpi-v26'
           adaptive.mkdir(parents=True, exist_ok=True)
-          (adaptive / 'ic_launcher.xml').write_text('''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>''')
+          for name in ['ic_launcher.xml', 'ic_launcher_round.xml']:
+              (adaptive / name).write_text('''<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>''')
           values = out / 'values'
           values.mkdir(parents=True, exist_ok=True)
           (values / 'ic_launcher_background.xml').write_text('''<resources><color name="ic_launcher_background">#101A20</color></resources>''')
-          manifest = Path('android/app/src/main/AndroidManifest.xml')
-          data = manifest.read_text()
-          import re
-          if re.search(r'android:label="[^"]*"', data):
-              data = re.sub(r'android:label="[^"]*"', 'android:label="Grand Thef Mehmet Tez"', data, count=1)
-          else:
-              data = data.replace('<application', '<application android:label="Grand Thef Mehmet Tez"')
-          manifest.write_text(data)
           PY
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
