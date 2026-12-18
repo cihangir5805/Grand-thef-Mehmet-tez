@@ -20,7 +20,7 @@ jobs:
           java-version: '21'
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Install dependencies
         run: npm ci
       - name: Build web game
@@ -37,6 +37,9 @@ jobs:
           s = p.read_text()
           s = s.replace('android:exported="true"', 'android:exported="true" android:screenOrientation="sensorLandscape"')
           p.write_text(s)
+          v = Path('android/variables.gradle')
+          t = v.read_text().replace('compileSdkVersion = 37', 'compileSdkVersion = 36').replace('targetSdkVersion = 37', 'targetSdkVersion = 36')
+          v.write_text(t)
           PY
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
