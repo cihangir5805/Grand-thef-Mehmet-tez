@@ -77,7 +77,11 @@ jobs:
           (values / 'ic_launcher_background.xml').write_text('''<resources><color name="ic_launcher_background">#101A20</color></resources>''')
           manifest = Path('android/app/src/main/AndroidManifest.xml')
           data = manifest.read_text()
-          data = data.replace('<application', '<application android:label="Grand Thef Mehmet Tez"')
+          import re
+          if re.search(r'android:label="[^"]*"', data):
+              data = re.sub(r'android:label="[^"]*"', 'android:label="Grand Thef Mehmet Tez"', data, count=1)
+          else:
+              data = data.replace('<application', '<application android:label="Grand Thef Mehmet Tez"')
           manifest.write_text(data)
           PY
       - name: Build debug APK
