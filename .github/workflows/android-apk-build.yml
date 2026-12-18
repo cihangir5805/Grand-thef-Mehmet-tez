@@ -37,6 +37,12 @@ jobs:
           s = p.read_text()
           s = s.replace('android:exported="true"', 'android:exported="true" android:screenOrientation="sensorLandscape"')
           p.write_text(s)
+          # Prefer Google's Maven Central mirror to avoid Maven Central HTTP 429 rate limits.
+          for gradle_file in [Path('android/build.gradle'), Path('android/settings.gradle')]:
+              if gradle_file.exists():
+                  content = gradle_file.read_text()
+                  content = content.replace('mavenCentral()', "maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()")
+                  gradle_file.write_text(content)
           # Pin AndroidX Core to a release required by Capacitor 9.2 (PictureInPictureProvider).
           gradle = Path('android/build.gradle')
           g = gradle.read_text()
